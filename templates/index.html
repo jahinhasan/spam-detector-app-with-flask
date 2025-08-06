@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Spam Detector</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f4f4;
+        }
+        .container {
+            margin-top: 80px;
+        }
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card p-4">
+            <h2 class="text-center mb-4">📩 Spam Detector</h2>
+            <form method="POST">
+                <div class="mb-3">
+                    <textarea class="form-control" name="message" rows="5" placeholder="Enter your message here..." required></textarea>
+                </div>
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">Check Spam</button>
+                </div>
+            </form>
+            {% if prediction is not none %}
+                <div class="alert alert-{{ 'danger' if prediction == 'Spam' else 'success' }} mt-4">
+                    This message is classified as: <strong>{{ prediction }}</strong>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
